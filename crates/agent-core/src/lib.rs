@@ -15,7 +15,8 @@
 //! - [`link`]: the protocol's HTTP calls.
 //! - [`agent`]: the [`Agent`] the service drives: pairing, the poll loop, the calls.
 //! - [`control`]: the socket the command line asks the running agent through.
-//! - [`guard`], [`dev`], [`android`]: Run any program's safeguard, Developer access, adb.
+//! - [`guard`], [`android`], [`toolkit`]: Run any program's safeguard, adb, and what the
+//!   Android toolkit's answers share.
 //!
 //! Nothing here knows of the command line. **Every folder, the secret store, the cloud address and
 //! the `PATH` searched are handed in** ([`agent::Options`]), so the tests use temporary
@@ -26,7 +27,6 @@ pub mod android;
 pub mod approvals;
 pub mod cloud;
 pub mod control;
-pub mod dev;
 pub mod folders;
 pub mod guard;
 pub mod link;
@@ -34,6 +34,7 @@ pub mod programs;
 pub mod screen;
 pub mod secrets;
 pub mod skills;
+pub mod toolkit;
 
 pub use agent::{Agent, Options, Status, Step, Timing};
 

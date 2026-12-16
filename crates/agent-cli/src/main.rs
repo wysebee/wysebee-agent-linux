@@ -147,8 +147,6 @@ enum FolderCommand {
 enum Switch {
     /// Let Wysebee run any program on this machine (the AI names it).
     AnyProgram,
-    /// Let Wysebee use this machine as a developer (shell, files, jobs anywhere).
-    Developer,
     /// Let Wysebee use the Android phones plugged in to this machine (adb).
     Android,
 }
@@ -157,7 +155,6 @@ impl Switch {
     fn key(self) -> &'static str {
         match self {
             Switch::AnyProgram => "any_program",
-            Switch::Developer => "dev_access",
             Switch::Android => "android_dev",
         }
     }
@@ -165,7 +162,6 @@ impl Switch {
     fn label(self) -> &'static str {
         match self {
             Switch::AnyProgram => "Let Wysebee run any program on this machine",
-            Switch::Developer => "Let Wysebee use this machine as a developer",
             Switch::Android => "Let Wysebee use Android phones on this machine",
         }
     }
@@ -174,7 +170,6 @@ impl Switch {
     fn warning(self) -> &'static str {
         match self {
             Switch::AnyProgram => "The AI will name programs and their arguments itself, and they run as you, in your home folder, for up to 60 seconds. Disk, boot, account, package and shell tools are refused, but this is a safeguard, not a sandbox.",
-            Switch::Developer => "The AI will run bash commands and read, write and edit files anywhere this account can, as you, and start background jobs. Nothing checks what it runs.",
             Switch::Android => "The AI will use adb on the phones plugged in to this machine with USB debugging on: read their screens and logs, tap and type, install and remove apps, and run shell commands on them.",
         }
     }

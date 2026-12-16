@@ -20,7 +20,7 @@ poll, and it posts each answer back.
   input, in the person's home folder, stopped after 60 s, each output cut at 20,000
   characters.
 - **Wider access is behind switches** the person turns on here (`wysebee-agent enable`):
-  Run any program, Developer access and the Android toolkit. Each is off by default, asked
+  Run any program and the Android toolkit. Each is off by default, asked
   to confirm, forgotten on unpairing and reported in the poll.
 - **It runs no model.** The agent's model loop runs in Wysebee, which sends this machine's
   tools as the ops below.
@@ -61,7 +61,7 @@ followed, so the secret goes nowhere else.
 | `approved` | The names of the programs allowed here (at most 20). |
 | `approved_skills` | The names of the skills allowed here (at most 50). |
 | `folders` | The folders the person added here (below). |
-| `any_program`, `dev_access`, `android_dev` | The switches. |
+| `any_program`, `android_dev` | The switches. |
 | `screen_control` | Always false on Linux. |
 
 The answer is JSON with a `state`:
@@ -156,14 +156,6 @@ Each op below is answered only while its switch is on; otherwise it is refused i
   that change services, accounts, permissions, the kernel, the firewall or software
   (`systemctl`, `passwd`, `chmod`, `apt`, `snap`, …), power, `rm` and `kill`, interpreters
   given code inline, and git/rsync/journalctl arguments that destroy data.
-- **Developer access** (`dev_access`), as the person, anywhere this account can reach:
-  - `dev_shell` `{command, shell: "bash" | "zsh" | "sh" (default bash, bash and zsh as login
-    shells), cwd, timeout_secs (1-220, default 120), background: bool}` -> `{exit_code,
-    stdout, stderr}` (each cut at 30,000) or, in the background, `{job, status}`;
-  - `dev_job` `{job, action: "output" | "stop" | "list", tail}`: at most 8 running, stopped
-    on pause, when the switch goes off and on unpairing;
-  - `dev_file` `{tool: "read" | "write" | "edit" | "glob" | "grep" | "list", path, …}` ->
-    `{text}`.
 - **The Android toolkit** (`android_dev`): `android_dev` `{tool, args}` through adb (on the
   `PATH`, `ANDROID_HOME`'s or `~/Android/Sdk/platform-tools`): devices, screenshots, the
   screen's layout, logs, apps, files, taps, typing, installing and a shell — never `su`,

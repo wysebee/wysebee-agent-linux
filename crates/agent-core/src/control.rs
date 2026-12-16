@@ -67,9 +67,8 @@ pub async fn handle(agent: &Agent, req: &Value) -> Result<Value, String> {
             let on = req.get("on").and_then(Value::as_bool).ok_or("Say 'on': true or false.")?;
             match text(req, "name") {
                 "any_program" => agent.set_any_program(on),
-                "dev_access" => agent.set_dev_access(on),
                 "android_dev" => agent.set_android_dev(on),
-                other => return Err(format!("There is no switch '{other}': any_program, dev_access or android_dev.")),
+                other => return Err(format!("There is no switch '{other}': any_program or android_dev.")),
             }
             done
         }
