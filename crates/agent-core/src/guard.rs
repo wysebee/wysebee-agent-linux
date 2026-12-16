@@ -13,8 +13,7 @@
 //! `rsync --delete`).
 //!
 //! A program the **person** set up and allowed (`local_run`) is never checked here: they chose
-//! it. Nothing here limits what a program does once it runs, or what is run through Developer
-//! access's shell (`dev_shell`, the person's other switch): a list cannot be complete, which
+//! it. Nothing here limits what a program does once it runs: a list cannot be complete, which
 //! is why Run any program stays off until the person turns it on.
 
 use std::path::Path;

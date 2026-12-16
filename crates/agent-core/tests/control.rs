@@ -76,13 +76,15 @@ async fn the_command_line_pairs_allows_and_switches_through_the_socket() {
     assert!(asked(&dir, json!({"cmd": "remove_folder", "id": id})).await.is_err());
 
     // The switches, pausing.
-    for name in ["any_program", "dev_access", "android_dev"] {
+    for name in ["any_program", "android_dev"] {
         asked(&dir, json!({"cmd": "switch", "name": name, "on": true})).await.unwrap();
     }
     let s = agent.state();
-    assert!(s.any_program && s.dev_access && s.android_dev);
-    assert!(asked(&dir, json!({"cmd": "switch", "name": "screen_control", "on": true})).await.unwrap_err().starts_with("There is no switch 'screen_control'"));
-    assert_eq!(asked(&dir, json!({"cmd": "switch", "name": "dev_access"})).await.unwrap_err(), "Say 'on': true or false.");
+    assert!(s.any_program && s.android_dev);
+    for gone in ["screen_control", "dev_access"] {
+        assert!(asked(&dir, json!({"cmd": "switch", "name": gone, "on": true})).await.unwrap_err().starts_with(&format!("There is no switch '{gone}'")));
+    }
+    assert_eq!(asked(&dir, json!({"cmd": "switch", "name": "android_dev"})).await.unwrap_err(), "Say 'on': true or false.");
     asked(&dir, json!({"cmd": "pause"})).await.unwrap();
     assert!(agent.state().paused);
     asked(&dir, json!({"cmd": "resume"})).await.unwrap();

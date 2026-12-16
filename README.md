@@ -3,7 +3,7 @@
 A small service with a command line that lets **one Wysebee agent run the programs you
 allow on this Linux machine**, the scripts of the skills you allow, and **find, read and
 (where you say so) write files in the folders you pick here** — and, behind switches you
-turn on yourself, run any program, work as a developer, and use Android phones over adb.
+turn on yourself, run any program and use Android phones over adb.
 
 It is the Linux build of Wysebee Agent for Mac and Wysebee Agent for Windows: the same
 link, the same tools, the same rules. It has **no window**: everything is a command, so it
@@ -80,8 +80,6 @@ program is any executable file on the `PATH` (plus `/usr/local/bin`, `/snap/bin`
   service, package and shell tools (`fdisk`, `systemctl`, `apt`, `sudo`, `bash`, …),
   `rm`, inline interpreter code and data-destroying git/rsync/journalctl arguments are
   refused. A safeguard, not a sandbox.
-- **developer**: `bash` (or `zsh`, `sh`) commands and file reads, writes and edits
-  anywhere this account can, up to 220 s, or background jobs (at most 8).
 - **android**: the Android toolkit through `adb` (`sudo apt install adb`, or Android
   Studio's platform-tools), for phones plugged in with USB debugging on.
 
@@ -120,7 +118,7 @@ cargo run -p agent-cli -- run # the agent in the foreground (WYSEBEE_CLOUD_URL f
 
 ```
 crates/agent-core   everything testable: the link, approvals, programs, skills, folders,
-                    the safeguard, developer access, adb, the secret file, the control socket
+                    the safeguard, adb, the secret file, the control socket
 crates/agent-cli    the `wysebee-agent` binary: run (the service), the person's commands,
                     systemd (service.rs), the status as printed (show.rs)
 scripts/            install.sh (the one-liner), build_linux.sh, check.sh

@@ -4,7 +4,7 @@ Guidance for working in this repository: **Wysebee Agent for Linux**, a service 
 command line (no window) that pairs with Wysebee Cloud and runs the "Run local program"
 tools one agent's settings hold, and the scripts its skills declare, after the person
 allowed each on this machine, and the four folder tools over the folders the person added
-here — plus, behind switches, Run any program, Developer access and the Android toolkit.
+here — plus, behind switches, Run any program and the Android toolkit.
 It runs no model. It is the Linux build of **Wysebee Agent for Mac**, ported from its Unix
 core, and does what **Wysebee Agent for Windows** does: the three must do the same things
 the same way. README.md says how to build, run,
@@ -66,7 +66,6 @@ install and test it.
   `busybox`…), services/accounts/permissions/firewall/packages (`systemctl`, `apt`, `snap`,
   `chmod`…), power, `rm`/`kill`, inline interpreter code, and git/rsync/journalctl with the
   arguments that destroy data. `journalctl` reading logs is allowed.
-- **Developer access**'s shell is `bash` (the default), `zsh` or `sh`, as login shells.
 - **No screen control and no iPhone toolkit**: `Options::screen` is None (the core keeps the
   screen's code, shared with the Mac, unreachable: the command line has no switch for it),
   and `ios.rs` is not here.
@@ -86,7 +85,7 @@ The Mac's and Windows' (`docs/protocol.md`, "The rules it keeps") hold here: pai
 Wysebee Cloud only, creating a new agent (or reconnecting one of this type with no device);
 programs set up in Wysebee and allowed here; argument list, no input, 60 s, 20,000
 characters; skills' declared scripts downloaded at once, run only once allowed; folders
-the person's own; Run any program, Developer access and the Android toolkit each behind a
+the person's own; Run any program and the Android toolkit each behind a
 switch, off by default, confirmed, forgotten on unpairing, reported in the poll.
 
 2026-11-18: **a Linux agent**, with a command line instead of a window, a systemd service,

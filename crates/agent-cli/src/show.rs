@@ -101,7 +101,7 @@ pub fn status(st: &Value) -> String {
     if st["paused"].as_bool() == Some(true) {
         let _ = writeln!(out, "PAUSED: nothing runs for Wysebee (wysebee-agent resume)");
     }
-    let _ = writeln!(out, "Switches: any-program {}, developer {}, android {}", on(st, "any_program"), on(st, "dev_access"), on(st, "android_dev"));
+    let _ = writeln!(out, "Switches: any-program {}, android {}", on(st, "any_program"), on(st, "android_dev"));
 
     let programs = st["programs"].as_array().cloned().unwrap_or_default();
     let _ = writeln!(out, "\nPrograms ({}):", programs.len());
@@ -133,12 +133,12 @@ mod tests {
 
     #[test]
     fn a_paired_status_lists_what_waits() {
-        let st = json!({"version": "0.1.0", "mac_name": "vm1", "cloud_url": "https://app.wysebee.com", "cloud_url_source": "default", "state": "paired", "connected": true, "agent": {"name": "ops", "label": "Ops"}, "any_program": true, "dev_access": false, "android_dev": false, "paused": false,
+        let st = json!({"version": "0.1.0", "mac_name": "vm1", "cloud_url": "https://app.wysebee.com", "cloud_url_source": "default", "state": "paired", "connected": true, "agent": {"name": "ops", "label": "Ops"}, "any_program": true, "android_dev": false, "paused": false,
             "programs": [{"name": "greet", "command_line": "echo hi <who>", "status": "waiting"}], "skills": [{"name": "w", "status": "approved", "scripts": [{"name": "run"}]}],
             "folders": [{"number": 1, "id": "a1", "name": "Code", "path": "/srv/code", "mode": "write", "description": "", "present": true}], "waiting": 1});
         let out = status(&st);
         assert!(out.contains("Paired with the agent Ops (ops) — connected"), "{out}");
-        assert!(out.contains("Switches: any-program on, developer off, android off"));
+        assert!(out.contains("Switches: any-program on, android off"));
         assert!(out.contains("[WAITING] greet — echo hi <who>"));
         assert!(out.contains("[allowed] w — scripts: run"));
         assert!(out.contains("1. Code — /srv/code [read and write] id a1"));
